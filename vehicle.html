@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Register - OP TEMBO NICKEL</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:20px;
+}
+
+.container{
+background:white;
+max-width:600px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px #ccc;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#0b1727;
+color:white;
+border:none;
+border-radius:6px;
+}
+
+h2{
+text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>OP TEMBO NICKEL</h2>
+<h3>Vehicle Register</h3>
+
+<input id="vehicleNo" placeholder="Namba ya Gari">
+
+<input id="driver" placeholder="Jina la Dereva">
+
+<input id="company" placeholder="Kampuni">
+
+<input id="timeIn" type="time">
+
+<input id="timeOut" type="time">
+
+<button onclick="saveVehicle()">SAVE VEHICLE</button>
+
+<p id="msg"></p>
+
+</div>
+
+
+<script>
+
+function saveVehicle(){
+
+let vehicle={
+
+number:document.getElementById("vehicleNo").value,
+driver:document.getElementById("driver").value,
+company:document.getElementById("company").value,
+timeIn:document.getElementById("timeIn").value,
+timeOut:document.getElementById("timeOut").value,
+guard:localStorage.getItem("username")
+
+};
+
+
+let vehicles =
+JSON.parse(localStorage.getItem("vehicles")) || [];
+
+
+vehicles.push(vehicle);
+
+
+localStorage.setItem("vehicles",
+JSON.stringify(vehicles));
+
+
+document.getElementById("msg").innerHTML=
+"Vehicle imehifadhiwa vizuri";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OP Daily Report - TEMBO NICKEL</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:20px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+box-shadow:0 2px 10px #ccc;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+background:#0b1727;
+color:white;
+padding:12px;
+border:none;
+border-radius:6px;
+width:100%;
+}
+
+h2{
+text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>OP TEMBO NICKEL</h2>
+<h3>Daily OP Report</h3>
+
+<input id="date" type="date">
+
+<input id="shift" placeholder="Shift (Day/Night)">
+
+<input id="location" placeholder="Post Location">
+
+<textarea id="activity" placeholder="Taarifa za tukio / shughuli"></textarea>
+
+<textarea id="incident" placeholder="Incident kama ipo"></textarea>
+
+<button onclick="saveReport()">SAVE REPORT</button>
+
+<p id="msg"></p>
+
+</div>
+
+
+<script>
+
+function saveReport(){
+
+let report={
+
+date:document.getElementById("date").value,
+shift:document.getElementById("shift").value,
+location:document.getElementById("location").value,
+activity:document.getElementById("activity").value,
+incident:document.getElementById("incident").value,
+user:localStorage.getItem("username")
+
+};
+
+
+let reports =
+JSON.parse(localStorage.getItem("reports")) || [];
+
+
+reports.push(report);
+
+
+localStorage.setItem("reports",
+JSON.stringify(reports));
+
+
+document.getElementById("msg").innerHTML=
+"Report imehifadhiwa vizuri";
+
+}
+
+</script>
+
+</body>
+</html>

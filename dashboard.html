@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - OP TEMBO NICKEL JULY 2026</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+}
+
+.sidebar{
+    width:220px;
+    height:100vh;
+    background:#0b1727;
+    color:white;
+    position:fixed;
+    left:0;
+    top:0;
+    padding-top:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+}
+
+.sidebar a:hover{
+    background:#1b3b5f;
+}
+
+.main{
+    margin-left:220px;
+    padding:20px;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:220px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.logout{
+    margin-top:30px;
+    background:#d9534f;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>OP TEMBO</h2>
+
+    <a href="#">🏠 Dashboard</a>
+<a href="report.html">📝 Daily Reports</a>
+    <a href="vehicle.html">🚗 Vehicle Register</a>
+    <a href="visitor.html">👤 Visitor Register</a>
+    <a href="#">⚠ Incident Reports</a>
+    <a href="attendance.html">👮 Guard Attendance</a>
+    <a href="settings.html">⚙ Settings</a>
+    <a href="admin.html">🛡 Admin Panel</a>
+</div>
+
+<div class="main">
+
+<h1>Dashboard</h1>
+<p id="welcome"></p>
+<p>Karibu kwenye OP TEMBO NICKEL JULY 2026.</p>
+
+<div class="cards">
+
+<div class="card">
+<h2>25</h2>
+<p>Visitors Today</p>
+</div>
+
+<div class="card">
+<h2>12</h2>
+<p>Vehicles</p>
+</div>
+
+<div class="card">
+<h2>3</h2>
+<p>Incidents</p>
+</div>
+
+<div class="card">
+<h2>40</h2>
+<p>Security Guards</p>
+</div>
+
+</div>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+function logout(){
+    window.location="index.html";
+}
+<script>
+
+let user = localStorage.getItem("username");
+
+if(user){
+
+document.getElementById("welcome").innerHTML =
+"Karibu kwenye OP TEMBO NICKEL: " + user;
+
+}else{
+
+window.location="index.html";
+
+}
+
+</script>
+
+</body>
+</html>

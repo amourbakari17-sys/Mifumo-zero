@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - OP TEMBO NICKEL</title
+<button onclick="exportPDF()">
+📄 Export PDF
+</button>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:20px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px #ccc;
+margin-bottom:20px;
+}
+
+h2{
+color:#0b1727;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:8px;
+text-align:left;
+}
+
+th{
+background:#0b1727;
+color:white;
+}
+
+button{
+padding:10px;
+background:#d9534f;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="box">
+
+<h2>OP TEMBO NICKEL</h2>
+<h3>ADMIN PANEL</h3>
+
+<p id="admin"></p>
+
+</div>
+
+
+<div class="box">
+
+<h3>📋 Daily Reports</h3>
+
+<table id="reports">
+
+<tr>
+<th>Date</th>
+<th>Shift</th>
+<th>Location</th>
+<th>User</th>
+</tr>
+
+</table>
+
+</div>
+
+
+
+<div class="box">
+
+<h3>🚗 Vehicles</h3>
+
+<table id="vehicles">
+
+<tr>
+<th>Vehicle</th>
+<th>Driver</th>
+<th>Company</th>
+<th>User</th>
+</tr>
+
+</table>
+
+</div>
+
+<div class="box">
+
+<h3>👤 Visitors</h3>
+
+<table id="visitors">
+
+<tr>
+<th>Name</th>
+<th>Company</th>
+<th>Purpose</th>
+<th>Received By</th>
+</tr>
+
+</table>
+
+</div>
+
+<div class="box">
+
+<h3>👮 Attendance</h3>
+
+<table id="attendance">
+
+<tr>
+<th>Name</th>
+<th>Shift</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+
+</table>
+
+</div>
+// Visitors
+
+let visitors =
+JSON.parse(localStorage.getItem("visitors")) || [];
+
+
+visitors.forEach(v=>{
+
+let row =
+document.getElementById("visitors").insertRow();
+
+row.innerHTML =
+`
+<td>${v.name}</td>
+<td>${v.company}</td>
+<td>${v.purpose}</td>
+<td>${v.receivedBy}</td>
+`;
+
+});
+
+
+<script>
+
+
+let role = localStorage.getItem("role");
+
+let user = localStorage.getItem("username");
+
+
+if(role !== "Admin"){
+
+alert("Huna ruhusa ya kufungua ukurasa huu");
+
+window.location="dashboard.html";
+
+}
+
+
+document.getElementById("admin").innerHTML=
+"Karibu Admin: "+user;
+
+
+
+// Reports
+
+let reports =
+JSON.parse(localStorage.getItem("reports")) || [];
+
+
+reports.forEach(r=>{
+
+let row =
+document.getElementById("reports").insertRow();
+
+row.innerHTML=
+`
+<td>${r.date}</td>
+<td>${r.shift}</td>
+<td>${r.location}</td>
+<td>${r.user}</td>
+`;
+
+});
+
+
+
+
+// Vehicles
+
+let vehicles =
+JSON.parse(localStorage.getItem("vehicles")) || [];
+
+
+vehicles.forEach(v=>{
+
+let row =
+document.getElementById("vehicles").insertRow();
+
+row.innerHTML=
+`
+<td>${v.number}</td>
+<td>${v.driver}</td>
+<td>${v.company}</td>
+<td>${v.guard}</td>
+`;
+
+});
+
+
+
+// Attendance
+
+let attendance =
+JSON.parse(localStorage.getItem("attendance")) || [];
+
+
+attendance.forEach(a=>{
+
+let row =
+document.getElementById("attendance").insertRow();
+
+row.innerHTML=
+`
+<td>${a.name}</td>
+<td>${a.shift}</td>
+<td>${a.status}</td>
+<td>${a.date}</td>
+`;
+
+});
+
+function exportPDF(){
+
+const { jsPDF } = window.jspdf;
+
+let pdf = new jsPDF();
+
+
+pdf.text(
+"OP TEMBO NICKEL JULY 2026",
+20,
+20
+);
+
+
+pdf.text(
+"Security Operation Report",
+20,
+35
+);
+
+
+let reports =
+JSON.parse(localStorage.getItem("reports")) || [];
+
+
+let y = 50;
+
+
+reports.forEach((r,index)=>{
+
+pdf.text(
+(index+1)+". "+r.date+
+" | "+r.shift+
+" | "+r.location,
+20,
+y
+);
+
+y += 10;
+
+});
+
+
+pdf.save("OP_TEMBO_NICKEL_REPORT.pdf");
+
+}
+</script>
+
+
+</body>
+</html>
